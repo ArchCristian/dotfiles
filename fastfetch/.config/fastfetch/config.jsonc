@@ -1,0 +1,65 @@
+{
+  "$schema": "https://github.com",
+
+  "logo": {
+    "type": "kitty-direct",
+    "source": "/home/cristi/Downloads/theme/logo.png",
+    "width": 28,
+    "padding": {
+      "top": 1,
+      "left": 1,
+      "right": 3
+    }
+  },
+
+  "display": {
+    "separator": "  ->  ",
+    "color": {
+      "keys": "white",
+      "title": "bright_white",
+      "separator": "bright_black"
+    },
+    "key": {
+      "width": 12
+    },
+    "bar": {
+      "color": {
+        "elapsed": "white",
+        "total": "bright_black"
+      },
+      "width": 10
+    },
+    "percent": {
+      "type": 3,
+      "color": {
+        "green": "white",
+        "yellow": "bright_white",
+        "red": "bright_black"
+      }
+    }
+  },
+
+  "modules": [
+    "title",
+    {
+      "type": "separator",
+      "string": "────────────────────────────────────────",
+      "outputColor": "bright_black"
+    },
+    "os",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "wm",
+    "terminal",
+    "cpu",
+    "gpu",
+    "memory",
+    "disk",
+    "break",
+    {
+     
+    }
+  ]
+}

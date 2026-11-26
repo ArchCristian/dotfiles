@@ -1,0 +1,87 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    terminal: "kitty";
+    drun-display-format: "{name}";
+    disable-history: false;
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
+}
+
+@theme "/dev/null"
+
+* {
+    bg:               #000000;
+    bg-alt:           #141414;
+    fg:               #ffffff;
+    grey:             #888888;
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "Inter 11";
+}
+
+window {
+    width:            500px;
+    border:           2px;
+    border-color:     @fg;
+    border-radius:    20px;
+    background-color: @bg;
+    padding:          16px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing:  14px;
+}
+
+inputbar {
+    children:         [ prompt, entry ];
+    background-color: @bg-alt;
+    border:           1px;
+    border-color:     @fg;
+    border-radius:    999px;
+    padding:          8px 14px;
+    spacing:          8px;
+}
+
+prompt {
+    text-color: @fg;
+    font:       "Inter SemiBold 11";
+}
+
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @grey;
+    cursor:            pointer;
+}
+
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: true;
+    scrollbar:    false;
+    spacing:      6px;
+}
+
+element {
+    padding:       8px 12px;
+    border-radius: 12px;
+    spacing:       10px;
+    orientation:   horizontal;
+}
+
+element selected.normal {
+    background-color: @fg;
+    text-color:       @bg;
+}
+
+element-icon {
+    size: 20px;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color:     inherit;
+}

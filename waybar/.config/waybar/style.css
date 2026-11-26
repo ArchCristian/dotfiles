@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Configuración Global
+   ========================================================================== */
+* {
+    border: none;
+    border-radius: 0;
+    /* Asegúrate de tener instalada una Nerd Font para ver los íconos */
+    font-family: "JetBrainsMono Nerd Font", "FiraCode Nerd Font", Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    min-height: 0;
+}
+
+/* ==========================================================================
+   Barra Principal (Negra y Semitransparente)
+   ========================================================================== */
+window#waybar {
+    background-color: rgba(10, 10, 10, 0); /* Negro al 70% de opacidad */
+    color: #f5f5f5;
+    
+    transition-property: background-color;
+    transition-duration: 0.3s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* ==========================================================================
+   Tooltips (Ventanas emergentes al pasar el mouse)
+   ========================================================================== */
+tooltip {
+    background-color: rgba(15, 15, 15, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: #ffffff;
+    padding: 4px;
+}
+
+/* ==========================================================================
+   Espacios de Trabajo (Workspaces - Compatible con Hyprland y Sway)
+   ========================================================================== */
+#workspaces {
+    margin: 4px 6px;
+    padding: 0 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 3px 2px;
+    color: #888888;
+    background-color: transparent;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+    background-color: rgba(255, 255, 255, 0.20);
+    color: #ffffff;
+}
+
+#workspaces button.urgent {
+    background-color: rgba(235, 77, 75, 0.8);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Módulos Generales (Derecha, Centro e Izquierda)
+   ========================================================================== */
+#window,
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#tray,
+#mode,
+#idle_inhibitor,
+#custom-power {
+    padding: 0 12px;
+    margin: 4px 3px;
+    color: #e0e0e0;
+    background-color: rgba(255, 255, 255, 0.05); /* Ligero realce sobre el negro */
+    border-radius: 8px;
+}
+
+/* Título de la ventana activa sin fondo extra para mantenerlo minimalista */
+#window {
+    background-color: transparent;
+    color: #cccccc;
+    font-weight: normal;
+}
+
+window#waybar.empty #window {
+    background-color: transparent;
+}
+
+/* ==========================================================================
+   Estilos Específicos por Módulo
+   ========================================================================== */
+#clock {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #a6e3a1; /* Verde suave */
+}
+
+@keyframes blink {
+    to {
+        background-color: rgba(243, 139, 168, 0.8);
+        color: #111111;
+    }
+}
+
+#battery.critical:not(.charging) {
+    background-color: rgba(243, 139, 168, 0.3);
+    color: #f38ba8;
+    animation-name: blink;
+    animation-duration: 0.8s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#network.disconnected,
+#pulseaudio.muted,
+#wireplumber.muted {
+    color: #7f849c;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: rgba(235, 77, 75, 0.5);
+}
+
